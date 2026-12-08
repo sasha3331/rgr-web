@@ -1,0 +1,50 @@
+/* Вхідний файл Tailwind. Зібраний результат — css/style.css (команда: npm run build:css) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-slate-50 text-slate-900 font-sans antialiased dark:bg-slate-950 dark:text-slate-100; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-brand dark:outline-brand-light; }
+  [aria-invalid="true"] { @apply border-red-500 dark:border-red-400; }
+  /* Заголовки, на які фокус переводиться програмно, не потребують рамки фокусу */
+  [tabindex="-1"]:focus { outline: none; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-slate-300 px-5 py-2.5 font-bold text-slate-900 no-underline transition-colors hover:border-brand disabled:cursor-default disabled:opacity-40 dark:border-slate-700 dark:text-slate-100 dark:hover:border-brand-light; }
+  .btn-primary { @apply border-brand bg-brand text-white hover:bg-brand-dark dark:border-brand-light dark:bg-brand-light dark:text-slate-950 dark:hover:bg-indigo-300; }
+  .card { @apply flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400; }
+  .chip { @apply rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs text-slate-900 dark:bg-indigo-950 dark:text-slate-100; }
+  .chip-strong { @apply bg-accent text-slate-900 dark:bg-accent dark:text-slate-900; }
+  .option { @apply flex flex-col gap-0.5 rounded-xl border-[1.5px] border-slate-200 bg-slate-50 px-4 py-3.5 text-left transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-indigo-50 aria-pressed:ring-1 aria-pressed:ring-brand dark:border-slate-800 dark:bg-slate-950 dark:hover:border-brand-light dark:aria-pressed:border-brand-light dark:aria-pressed:bg-indigo-950 dark:aria-pressed:ring-brand-light; }
+  .pill { @apply rounded-full border-[1.5px] border-slate-200 bg-slate-50 px-3 py-1 text-sm hover:border-brand dark:border-slate-800 dark:bg-slate-950 dark:hover:border-brand-light; }
+  .link { @apply cursor-pointer font-bold text-brand underline underline-offset-2 hover:no-underline dark:text-brand-light; }
+  .field { @apply w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-brand dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-brand-light; }
+  .nav-link { @apply rounded-full px-3.5 py-2 font-bold text-slate-600 no-underline hover:text-slate-900 aria-[current=page]:bg-indigo-100 aria-[current=page]:text-slate-900 dark:text-slate-400 dark:hover:text-white dark:aria-[current=page]:bg-indigo-950 dark:aria-[current=page]:text-white; }
+  .error { @apply min-h-5 text-sm text-red-700 dark:text-red-400; }
+  .social-link { @apply inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-brand hover:bg-brand hover:text-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-brand-light dark:hover:bg-brand-light dark:hover:text-slate-950; }
+  .foot-link { @apply cursor-pointer text-slate-600 no-underline underline-offset-2 hover:text-brand hover:underline dark:text-slate-400 dark:hover:text-brand-light; }
+}
+
+/* Ілюстрація hero-секції (згенерована Gemini): окремі версії для світлої й темної теми.
+   Фонове зображення завантажується лише для активної теми, а менший файл — на вузьких екранах. */
+.hero-art { background-image: url('../img/hero-light-768.webp'); }
+.dark .hero-art { background-image: url('../img/hero-dark-768.webp'); }
+@media (min-width: 768px) {
+  .hero-art { background-image: url('../img/hero-light-1344.webp'); }
+  .dark .hero-art { background-image: url('../img/hero-dark-1344.webp'); }
+}
+
+/* Кольори Swiper під тему сайту */
+.swiper-pagination-bullet-active { background: #2f4bff; }
+.dark .swiper-pagination-bullet { background: #94a3b8; }
+.dark .swiper-pagination-bullet-active { background: #8a98ff; }
+.swiper-pagination { position: static !important; margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

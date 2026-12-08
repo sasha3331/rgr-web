@@ -1,0 +1,946 @@
+{
+ "genres": {
+  "pop": "Поп",
+  "rock": "Рок",
+  "indie": "Інді",
+  "electronic": "Електроніка",
+  "hiphop": "Хіп-хоп",
+  "rnb": "R&B і соул",
+  "jazz": "Джаз",
+  "classical": "Класика й амбієнт",
+  "folk": "Фолк",
+  "metal": "Метал"
+ },
+ "langs": {
+  "ua": "українська",
+  "en": "англійська",
+  "other": "інші мови",
+  "inst": "без слів"
+ },
+ "playlists": [
+  {
+   "title": "Ранковий заряд",
+   "desc": "Бадьорі треки, щоб прокинутися і рушити.",
+   "songs": [
+    1,
+    47,
+    35,
+    52
+   ]
+  },
+  {
+   "title": "Фокус без слів",
+   "desc": "Інструментальний фон для навчання й роботи.",
+   "songs": [
+    56,
+    54,
+    39,
+    57
+   ]
+  },
+  {
+   "title": "Українське сьогодні",
+   "desc": "Сучасна українська музика різних жанрів.",
+   "songs": [
+    12,
+    16,
+    15,
+    13
+   ]
+  },
+  {
+   "title": "Нічне місто",
+   "desc": "Синти, бас і нічна атмосфера.",
+   "songs": [
+    40,
+    2,
+    42,
+    22
+   ]
+  },
+  {
+   "title": "Акустичний вечір",
+   "desc": "Гітара, голос і тепле звучання.",
+   "songs": [
+    31,
+    32,
+    63,
+    61
+   ]
+  },
+  {
+   "title": "Тренування",
+   "desc": "Максимум енергії для спорту.",
+   "songs": [
+    45,
+    23,
+    20,
+    28
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "id": 1,
+   "title": "Levitating",
+   "artist": "Dua Lipa",
+   "genres": [
+    "pop",
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.9,
+   "acoustic": 0.1,
+   "tempo": 0.8
+  },
+  {
+   "id": 2,
+   "title": "Blinding Lights",
+   "artist": "The Weeknd",
+   "genres": [
+    "pop",
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.6,
+   "acoustic": 0.1,
+   "tempo": 0.85
+  },
+  {
+   "id": 3,
+   "title": "bad guy",
+   "artist": "Billie Eilish",
+   "genres": [
+    "pop",
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.5,
+   "acoustic": 0.1,
+   "tempo": 0.6
+  },
+  {
+   "id": 4,
+   "title": "Someone Like You",
+   "artist": "Adele",
+   "genres": [
+    "pop"
+   ],
+   "lang": "en",
+   "energy": 0.3,
+   "mood": 0.2,
+   "acoustic": 0.8,
+   "tempo": 0.3
+  },
+  {
+   "id": 5,
+   "title": "Shape of You",
+   "artist": "Ed Sheeran",
+   "genres": [
+    "pop"
+   ],
+   "lang": "en",
+   "energy": 0.7,
+   "mood": 0.9,
+   "acoustic": 0.2,
+   "tempo": 0.65
+  },
+  {
+   "id": 6,
+   "title": "As It Was",
+   "artist": "Harry Styles",
+   "genres": [
+    "pop",
+    "indie"
+   ],
+   "lang": "en",
+   "energy": 0.7,
+   "mood": 0.6,
+   "acoustic": 0.2,
+   "tempo": 0.8
+  },
+  {
+   "id": 7,
+   "title": "Dynamite",
+   "artist": "BTS",
+   "genres": [
+    "pop"
+   ],
+   "lang": "other",
+   "energy": 0.85,
+   "mood": 0.95,
+   "acoustic": 0.1,
+   "tempo": 0.8
+  },
+  {
+   "id": 8,
+   "title": "Idol",
+   "artist": "YOASOBI",
+   "genres": [
+    "pop"
+   ],
+   "lang": "other",
+   "energy": 0.9,
+   "mood": 0.8,
+   "acoustic": 0.1,
+   "tempo": 0.9
+  },
+  {
+   "id": 9,
+   "title": "Papaoutai",
+   "artist": "Stromae",
+   "genres": [
+    "pop",
+    "electronic"
+   ],
+   "lang": "other",
+   "energy": 0.7,
+   "mood": 0.6,
+   "acoustic": 0.1,
+   "tempo": 0.7
+  },
+  {
+   "id": 10,
+   "title": "Malamente",
+   "artist": "Rosalía",
+   "genres": [
+    "pop"
+   ],
+   "lang": "other",
+   "energy": 0.6,
+   "mood": 0.5,
+   "acoustic": 0.4,
+   "tempo": 0.6
+  },
+  {
+   "id": 11,
+   "title": "Tití Me Preguntó",
+   "artist": "Bad Bunny",
+   "genres": [
+    "hiphop",
+    "pop"
+   ],
+   "lang": "other",
+   "energy": 0.7,
+   "mood": 0.6,
+   "acoustic": 0.1,
+   "tempo": 0.6
+  },
+  {
+   "id": 12,
+   "title": "Stefania",
+   "artist": "Kalush Orchestra",
+   "genres": [
+    "hiphop",
+    "folk"
+   ],
+   "lang": "ua",
+   "energy": 0.8,
+   "mood": 0.6,
+   "acoustic": 0.3,
+   "tempo": 0.7
+  },
+  {
+   "id": 13,
+   "title": "Плакала",
+   "artist": "KAZKA",
+   "genres": [
+    "pop",
+    "folk"
+   ],
+   "lang": "ua",
+   "energy": 0.5,
+   "mood": 0.3,
+   "acoustic": 0.3,
+   "tempo": 0.5
+  },
+  {
+   "id": 14,
+   "title": "Обійми",
+   "artist": "Океан Ельзи",
+   "genres": [
+    "rock"
+   ],
+   "lang": "ua",
+   "energy": 0.5,
+   "mood": 0.4,
+   "acoustic": 0.6,
+   "tempo": 0.4
+  },
+  {
+   "id": 15,
+   "title": "Без бою",
+   "artist": "Океан Ельзи",
+   "genres": [
+    "rock"
+   ],
+   "lang": "ua",
+   "energy": 0.8,
+   "mood": 0.5,
+   "acoustic": 0.4,
+   "tempo": 0.7
+  },
+  {
+   "id": 16,
+   "title": "Shum",
+   "artist": "Go_A",
+   "genres": [
+    "electronic",
+    "folk"
+   ],
+   "lang": "ua",
+   "energy": 0.9,
+   "mood": 0.6,
+   "acoustic": 0.1,
+   "tempo": 0.9
+  },
+  {
+   "id": 17,
+   "title": "1944",
+   "artist": "Jamala",
+   "genres": [
+    "pop"
+   ],
+   "lang": "ua",
+   "energy": 0.5,
+   "mood": 0.1,
+   "acoustic": 0.4,
+   "tempo": 0.4
+  },
+  {
+   "id": 18,
+   "title": "Heart of Steel",
+   "artist": "TVORCHI",
+   "genres": [
+    "electronic",
+    "pop"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.4,
+   "acoustic": 0.1,
+   "tempo": 0.8
+  },
+  {
+   "id": 19,
+   "title": "Bohemian Rhapsody",
+   "artist": "Queen",
+   "genres": [
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.7,
+   "mood": 0.5,
+   "acoustic": 0.3,
+   "tempo": 0.5
+  },
+  {
+   "id": 20,
+   "title": "Smells Like Teen Spirit",
+   "artist": "Nirvana",
+   "genres": [
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.9,
+   "mood": 0.5,
+   "acoustic": 0.1,
+   "tempo": 0.7
+  },
+  {
+   "id": 21,
+   "title": "Kashmir",
+   "artist": "Led Zeppelin",
+   "genres": [
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.7,
+   "mood": 0.4,
+   "acoustic": 0.3,
+   "tempo": 0.5
+  },
+  {
+   "id": 22,
+   "title": "Do I Wanna Know?",
+   "artist": "Arctic Monkeys",
+   "genres": [
+    "rock",
+    "indie"
+   ],
+   "lang": "en",
+   "energy": 0.6,
+   "mood": 0.3,
+   "acoustic": 0.1,
+   "tempo": 0.4
+  },
+  {
+   "id": 23,
+   "title": "Everlong",
+   "artist": "Foo Fighters",
+   "genres": [
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.9,
+   "mood": 0.5,
+   "acoustic": 0.2,
+   "tempo": 0.8
+  },
+  {
+   "id": 24,
+   "title": "Creep",
+   "artist": "Radiohead",
+   "genres": [
+    "rock",
+    "indie"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.2,
+   "acoustic": 0.3,
+   "tempo": 0.4
+  },
+  {
+   "id": 25,
+   "title": "In the End",
+   "artist": "Linkin Park",
+   "genres": [
+    "rock",
+    "hiphop"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.3,
+   "acoustic": 0.1,
+   "tempo": 0.6
+  },
+  {
+   "id": 26,
+   "title": "Nothing Else Matters",
+   "artist": "Metallica",
+   "genres": [
+    "metal",
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.3,
+   "acoustic": 0.6,
+   "tempo": 0.3
+  },
+  {
+   "id": 27,
+   "title": "Zitti e buoni",
+   "artist": "Måneskin",
+   "genres": [
+    "rock"
+   ],
+   "lang": "other",
+   "energy": 0.9,
+   "mood": 0.6,
+   "acoustic": 0.2,
+   "tempo": 0.8
+  },
+  {
+   "id": 28,
+   "title": "Du Hast",
+   "artist": "Rammstein",
+   "genres": [
+    "metal"
+   ],
+   "lang": "other",
+   "energy": 0.95,
+   "mood": 0.3,
+   "acoustic": 0.05,
+   "tempo": 0.6
+  },
+  {
+   "id": 29,
+   "title": "Dreams",
+   "artist": "Fleetwood Mac",
+   "genres": [
+    "rock",
+    "pop"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.6,
+   "acoustic": 0.5,
+   "tempo": 0.5
+  },
+  {
+   "id": 30,
+   "title": "The Less I Know the Better",
+   "artist": "Tame Impala",
+   "genres": [
+    "indie",
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.7,
+   "mood": 0.7,
+   "acoustic": 0.1,
+   "tempo": 0.7
+  },
+  {
+   "id": 31,
+   "title": "Skinny Love",
+   "artist": "Bon Iver",
+   "genres": [
+    "indie",
+    "folk"
+   ],
+   "lang": "en",
+   "energy": 0.2,
+   "mood": 0.2,
+   "acoustic": 0.95,
+   "tempo": 0.4
+  },
+  {
+   "id": 32,
+   "title": "White Winter Hymnal",
+   "artist": "Fleet Foxes",
+   "genres": [
+    "indie",
+    "folk"
+   ],
+   "lang": "en",
+   "energy": 0.2,
+   "mood": 0.5,
+   "acoustic": 0.95,
+   "tempo": 0.4
+  },
+  {
+   "id": 33,
+   "title": "Motion Sickness",
+   "artist": "Phoebe Bridgers",
+   "genres": [
+    "indie"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.3,
+   "acoustic": 0.6,
+   "tempo": 0.6
+  },
+  {
+   "id": 34,
+   "title": "Your Best American Girl",
+   "artist": "Mitski",
+   "genres": [
+    "indie",
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.6,
+   "mood": 0.3,
+   "acoustic": 0.3,
+   "tempo": 0.5
+  },
+  {
+   "id": 35,
+   "title": "A-Punk",
+   "artist": "Vampire Weekend",
+   "genres": [
+    "indie",
+    "rock"
+   ],
+   "lang": "en",
+   "energy": 0.85,
+   "mood": 0.85,
+   "acoustic": 0.5,
+   "tempo": 0.9
+  },
+  {
+   "id": 36,
+   "title": "Intro",
+   "artist": "The xx",
+   "genres": [
+    "indie",
+    "electronic"
+   ],
+   "lang": "inst",
+   "energy": 0.3,
+   "mood": 0.3,
+   "acoustic": 0.1,
+   "tempo": 0.5
+  },
+  {
+   "id": 37,
+   "title": "Around the World",
+   "artist": "Daft Punk",
+   "genres": [
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.8,
+   "acoustic": 0,
+   "tempo": 0.7
+  },
+  {
+   "id": 38,
+   "title": "D.A.N.C.E.",
+   "artist": "Justice",
+   "genres": [
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.85,
+   "mood": 0.85,
+   "acoustic": 0,
+   "tempo": 0.8
+  },
+  {
+   "id": 39,
+   "title": "Xtal",
+   "artist": "Aphex Twin",
+   "genres": [
+    "electronic"
+   ],
+   "lang": "inst",
+   "energy": 0.2,
+   "mood": 0.5,
+   "acoustic": 0.05,
+   "tempo": 0.4
+  },
+  {
+   "id": 40,
+   "title": "Nightcall",
+   "artist": "Kavinsky",
+   "genres": [
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.6,
+   "mood": 0.3,
+   "acoustic": 0,
+   "tempo": 0.5
+  },
+  {
+   "id": 41,
+   "title": "Marea (We've Lost Dancing)",
+   "artist": "Fred again..",
+   "genres": [
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.6,
+   "mood": 0.5,
+   "acoustic": 0.05,
+   "tempo": 0.6
+  },
+  {
+   "id": 42,
+   "title": "Archangel",
+   "artist": "Burial",
+   "genres": [
+    "electronic"
+   ],
+   "lang": "en",
+   "energy": 0.4,
+   "mood": 0.2,
+   "acoustic": 0.05,
+   "tempo": 0.5
+  },
+  {
+   "id": 43,
+   "title": "An Ending (Ascent)",
+   "artist": "Brian Eno",
+   "genres": [
+    "classical",
+    "electronic"
+   ],
+   "lang": "inst",
+   "energy": 0.05,
+   "mood": 0.5,
+   "acoustic": 0.1,
+   "tempo": 0.1
+  },
+  {
+   "id": 44,
+   "title": "HUMBLE.",
+   "artist": "Kendrick Lamar",
+   "genres": [
+    "hiphop"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.4,
+   "acoustic": 0.1,
+   "tempo": 0.6
+  },
+  {
+   "id": 45,
+   "title": "Lose Yourself",
+   "artist": "Eminem",
+   "genres": [
+    "hiphop"
+   ],
+   "lang": "en",
+   "energy": 0.9,
+   "mood": 0.3,
+   "acoustic": 0.1,
+   "tempo": 0.7
+  },
+  {
+   "id": 46,
+   "title": "EARFQUAKE",
+   "artist": "Tyler, the Creator",
+   "genres": [
+    "hiphop",
+    "rnb"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.5,
+   "acoustic": 0.2,
+   "tempo": 0.5
+  },
+  {
+   "id": 47,
+   "title": "Hey Ya!",
+   "artist": "OutKast",
+   "genres": [
+    "hiphop",
+    "pop"
+   ],
+   "lang": "en",
+   "energy": 0.9,
+   "mood": 0.95,
+   "acoustic": 0.4,
+   "tempo": 0.9
+  },
+  {
+   "id": 48,
+   "title": "Feather",
+   "artist": "Nujabes",
+   "genres": [
+    "hiphop",
+    "jazz"
+   ],
+   "lang": "en",
+   "energy": 0.3,
+   "mood": 0.5,
+   "acoustic": 0.5,
+   "tempo": 0.4
+  },
+  {
+   "id": 49,
+   "title": "Back to Black",
+   "artist": "Amy Winehouse",
+   "genres": [
+    "rnb",
+    "jazz"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.2,
+   "acoustic": 0.5,
+   "tempo": 0.4
+  },
+  {
+   "id": 50,
+   "title": "Pink + White",
+   "artist": "Frank Ocean",
+   "genres": [
+    "rnb"
+   ],
+   "lang": "en",
+   "energy": 0.3,
+   "mood": 0.6,
+   "acoustic": 0.4,
+   "tempo": 0.4
+  },
+  {
+   "id": 51,
+   "title": "Kill Bill",
+   "artist": "SZA",
+   "genres": [
+    "rnb",
+    "pop"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.4,
+   "acoustic": 0.3,
+   "tempo": 0.5
+  },
+  {
+   "id": 52,
+   "title": "Superstition",
+   "artist": "Stevie Wonder",
+   "genres": [
+    "rnb"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.9,
+   "acoustic": 0.5,
+   "tempo": 0.7
+  },
+  {
+   "id": 53,
+   "title": "What's Going On",
+   "artist": "Marvin Gaye",
+   "genres": [
+    "rnb"
+   ],
+   "lang": "en",
+   "energy": 0.4,
+   "mood": 0.6,
+   "acoustic": 0.6,
+   "tempo": 0.4
+  },
+  {
+   "id": 54,
+   "title": "So What",
+   "artist": "Miles Davis",
+   "genres": [
+    "jazz"
+   ],
+   "lang": "inst",
+   "energy": 0.3,
+   "mood": 0.5,
+   "acoustic": 1,
+   "tempo": 0.4
+  },
+  {
+   "id": 55,
+   "title": "Feeling Good",
+   "artist": "Nina Simone",
+   "genres": [
+    "jazz",
+    "rnb"
+   ],
+   "lang": "en",
+   "energy": 0.5,
+   "mood": 0.7,
+   "acoustic": 0.8,
+   "tempo": 0.5
+  },
+  {
+   "id": 56,
+   "title": "Nuvole Bianche",
+   "artist": "Ludovico Einaudi",
+   "genres": [
+    "classical"
+   ],
+   "lang": "inst",
+   "energy": 0.1,
+   "mood": 0.3,
+   "acoustic": 1,
+   "tempo": 0.2
+  },
+  {
+   "id": 57,
+   "title": "On the Nature of Daylight",
+   "artist": "Max Richter",
+   "genres": [
+    "classical"
+   ],
+   "lang": "inst",
+   "energy": 0.1,
+   "mood": 0.2,
+   "acoustic": 0.9,
+   "tempo": 0.2
+  },
+  {
+   "id": 58,
+   "title": "Clair de Lune",
+   "artist": "Claude Debussy",
+   "genres": [
+    "classical"
+   ],
+   "lang": "inst",
+   "energy": 0.05,
+   "mood": 0.4,
+   "acoustic": 1,
+   "tempo": 0.1
+  },
+  {
+   "id": 59,
+   "title": "Time",
+   "artist": "Hans Zimmer",
+   "genres": [
+    "classical"
+   ],
+   "lang": "inst",
+   "energy": 0.3,
+   "mood": 0.4,
+   "acoustic": 0.5,
+   "tempo": 0.3
+  },
+  {
+   "id": 60,
+   "title": "Summer: Presto",
+   "artist": "Antonio Vivaldi",
+   "genres": [
+    "classical"
+   ],
+   "lang": "inst",
+   "energy": 0.95,
+   "mood": 0.3,
+   "acoustic": 1,
+   "tempo": 0.9
+  },
+  {
+   "id": 61,
+   "title": "Hurt",
+   "artist": "Johnny Cash",
+   "genres": [
+    "folk"
+   ],
+   "lang": "en",
+   "energy": 0.2,
+   "mood": 0.1,
+   "acoustic": 0.95,
+   "tempo": 0.3
+  },
+  {
+   "id": 62,
+   "title": "Little Lion Man",
+   "artist": "Mumford & Sons",
+   "genres": [
+    "folk",
+    "indie"
+   ],
+   "lang": "en",
+   "energy": 0.8,
+   "mood": 0.5,
+   "acoustic": 0.9,
+   "tempo": 0.8
+  },
+  {
+   "id": 63,
+   "title": "The Sound of Silence",
+   "artist": "Simon & Garfunkel",
+   "genres": [
+    "folk"
+   ],
+   "lang": "en",
+   "energy": 0.2,
+   "mood": 0.2,
+   "acoustic": 1,
+   "tempo": 0.3
+  },
+  {
+   "id": 64,
+   "title": "Sodade",
+   "artist": "Cesária Évora",
+   "genres": [
+    "folk",
+    "jazz"
+   ],
+   "lang": "other",
+   "energy": 0.3,
+   "mood": 0.3,
+   "acoustic": 0.9,
+   "tempo": 0.3
+  }
+ ]
+}

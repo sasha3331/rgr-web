@@ -1,0 +1,21 @@
+{
+  "name": "moi-saundtrek",
+  "version": "1.0.0",
+  "description": "Мій саундтрек — тест музичних уподобань і пошук схожих пісень (РГР з веброзробки)",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/style.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/style.css --watch",
+    "test": "node --test \"tests/*.test.js\"",
+    "validate:html": "html-validate \"*.html\"",
+    "check": "npm run build:css && npm test && npm run validate:html",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "html-validate": "8.24.1",
+    "tailwindcss": "3.4.17"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

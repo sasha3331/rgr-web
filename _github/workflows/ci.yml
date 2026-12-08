@@ -1,0 +1,29 @@
+# Перевірка при кожному push і pull request у main:
+# збирає Tailwind CSS, запускає автотести та валідацію HTML.
+# Деплой виконує Vercel (або Netlify) автоматично після підключення репозиторію.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Зібрати CSS
+        run: npm run build:css
+      - name: Перевірити, що зібраний CSS закомічено
+        run: git diff --exit-code css/style.css || (echo "Запусти npm run build:css і закоміть css/style.css" && exit 1)
+      - name: Автотести
+        run: npm test
+      - name: Валідація HTML
+        run: npm run validate:html
