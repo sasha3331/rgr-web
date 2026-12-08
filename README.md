@@ -24,7 +24,7 @@
 
 ## Технології
 
-HTML5 (семантична розмітка) · Tailwind CSS 3.4 · іконки соцмереж Simple Icons 13.21.0 (CC0, вбудовані як SVG) · JavaScript без фреймворків · Swiper 11 (CDN) · Deezer API · серверні функції Vercel (Node.js) · Node.js для збірки CSS, локального сервера й тестів.
+HTML5 (семантична розмітка) · Tailwind CSS 3.4 · іконки соцмереж Simple Icons 13.21.0 (CC0, вбудовані як SVG) · JavaScript без фреймворків · Swiper 11 (CDN) · Deezer API · серверні функції Netlify (Node.js; є й варіант для Vercel) · Node.js для збірки CSS, локального сервера й тестів.
 
 ## Структура
 
@@ -45,13 +45,16 @@ HTML5 (семантична розмітка) · Tailwind CSS 3.4 · іконк�
 │   ├── quiz.js            тест
 │   ├── similar.js         пошук схожих пісень
 │   └── contacts.js        форма зворотного зв'язку
+├── netlify.toml           налаштування Netlify
+├── netlify/functions/     функції Netlify: similar, search, cover, quiz (обгортки над lib/deezer.js)
+├── lib/http.js            спільна обгортка Request → Response для функцій Netlify
 ├── api/similar.js         серверна функція Vercel: GET /api/similar?q=… (схожі пісні)
 ├── api/search.js          серверна функція Vercel: GET /api/search?q=…&artist=… (кандидати для уточнення)
 ├── api/cover.js           серверна функція Vercel: GET /api/cover?q=… (обкладинка)
 ├── api/quiz.js            серверна функція Vercel: GET /api/quiz?genres=…&tempo=… (добірка тесту)
 ├── lib/deezer.js          запити до Deezer, обробка помилок і тайм-аутів
 ├── server.js              локальний сервер: сайт + /api/similar + /api/cover + /api/quiz
-├── tests/                 автотести (33)
+├── tests/                 автотести (34)
 └── .github/workflows/ci.yml
 ```
 
@@ -79,21 +82,22 @@ npm run check        # усе разом: збірка CSS, тести, валі
 
 Після зміни класів Tailwind у HTML або JS запусти `npm run build:css` і закоміть `css/style.css` (CI перевіряє, що він актуальний).
 
-## Деплой
+## Деплой на Netlify
 
-1. Створи репозиторій на GitHub і завантаж туди проєкт (папку `node_modules` не додавай, вона в `.gitignore`):
+1. Завантаж проєкт на GitHub **через Git**, а не через «Add files via upload» у браузері: вебзавантаження пропускає файли й папки, назва яких починається з крапки (`.github`, `.gitignore`, `.htmlvalidate.json`), і тоді не працюватиме GitHub Actions.
    ```bash
-   git init
    git add .
-   git commit -m "Перша версія сайту"
-   git branch -M main
-   git remote add origin https://github.com/<логін>/moi-saundtrek.git
-   git push -u origin main
+   git commit -m "Опис змін"
+   git push
    ```
-2. **Vercel** (рекомендовано, бо функція `api/similar.js` написана для нього): vercel.com → Add New → Project → імпортуй репозиторій. Framework Preset: **Other**, Build Command порожній, Output Directory `.` → Deploy. Папку `api/` Vercel сам перетворить на серверну функцію, ключі не потрібні. Субдомен задається в Settings → Domains (наприклад `moi-saundtrek.vercel.app`).
-   На Netlify сайт теж працює, але пошук у Deezer — ні (там інший формат функцій); сторінка тоді покаже результати з каталогу.
-3. Після деплою заміни `https://moi-saundtrek.vercel.app` на свою адресу в метатегах `og:url` і `og:image` усіх сторінок.
-4. Кожен push у `main` запускає перевірку в GitHub Actions (вкладка Actions), а Vercel/Netlify автоматично публікує нову версію.
+2. app.netlify.com → **Add new site → Import an existing project → GitHub** → обери репозиторій. Налаштування підтягнуться з `netlify.toml` (публікується корінь проєкту, функції — з `netlify/functions`). Натисни **Deploy**.
+3. Субдомен змінюється в **Site configuration → Change site name** (наприклад, `moi-saundtrek.netlify.app`).
+4. Після деплою заміни `https://moi-saundtrek.netlify.app` на свою адресу в метатегах `og:url` і `og:image` усіх сторінок.
+5. Кожен push у `main` запускає перевірку в GitHub Actions (вкладка Actions), а Netlify автоматично публікує нову версію.
+
+**Серверні функції.** Пошук у Deezer, уточнення пісні, обкладинки й добірка тесту працюють через функції `netlify/functions/*.mjs` (адреси `/api/similar`, `/api/search`, `/api/cover`, `/api/quiz`). Вони лише викликають спільну логіку з `lib/deezer.js`. Для Vercel у проєкті лишилися такі самі функції в папці `api/`, тож сайт можна опублікувати й там без змін.
+
+**Аналітика.** Впиши свій ідентифікатор Google Analytics 4 (`G-XXXXXXXXXX`) у змінну `GA_ID` на початку `js/common.js`. Поки рядок порожній, аналітика не завантажується.
 
 ## Що замінити
 

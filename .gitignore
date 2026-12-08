@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.vercel
+.netlify
+desktop.ini
+Thumbs.db
+_to_delete/
+*.docx

@@ -1,0 +1,27 @@
+# Налаштування Netlify: сайт — статичні файли з кореня, серверні функції — netlify/functions.
+# Функції самі задають свої адреси (/api/similar, /api/search, /api/cover, /api/quiz)
+# через export const config = { path }, тож код сторінок не змінюється.
+[build]
+  publish = "."
+  command = "echo 'Збирати нічого: CSS уже зібрано (npm run build:css)'"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Службові файли проєкту не потрібні відвідувачам сайту
+[[redirects]]
+  from = "/server.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tests/*"
+  to = "/404"
+  status = 404
+  force = true

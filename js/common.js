@@ -15,6 +15,21 @@
     hours: 'Пн–Пт, 10:00–18:00'
   };
 
+  /* ---------- Аналітика (Google Analytics 4) ----------
+   * Впиши ідентифікатор вимірювання з Google Analytics (вигляду 'G-XXXXXXXXXX').
+   * Поки рядок порожній, аналітика не завантажується. На localhost вона не вмикається ніколи. */
+  var GA_ID = '';
+  if (GA_ID && /^G-[A-Z0-9]+$/.test(GA_ID) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(ga);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+  }
+
   /* ---------- Утиліти ---------- */
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
