@@ -99,8 +99,20 @@
     return (keys.length ? keys : ['pop', 'rock', 'electronic']).slice(0, 3);
   }
 
-  async function fetchQuiz(genres, tempo) {
-    var url = '/api/quiz?genres=' + encodeURIComponent(genres.join(',')) + (tempo === null ? '' : '&tempo=' + tempo.toFixed(2));
+  /* Треки, які вже показували в попередніх проходженнях: сервер їх пропускає, щоб добірка щоразу була новою */
+  var SHOWN_KEY = 'quizShownTracks';
+  function shownTracks() {
+    try { var v = JSON.parse(localStorage.getItem(SHOWN_KEY) || '[]'); return Array.isArray(v) ? v.filter(function (x) { return /^\d{1,15}$/.test(String(x)); }) : []; }
+    catch (e) { return []; }
+  }
+  function rememberTracks(ids) {
+    try { localStorage.setItem(SHOWN_KEY, JSON.stringify(shownTracks().concat(ids).slice(-60))); } catch (e) { /* приватний режим */ }
+  }
+
+  async function fetchQuiz(genres, tempo, langs) {
+    var seed = Math.floor(Math.random() * 1e9);
+    var url = '/api/quiz?genres=' + encodeURIComponent(genres.join(',')) + (tempo === null ? '' : '&tempo=' + tempo.toFixed(2)) +
+      '&seed=' + seed + (langs.length ? '&langs=' + langs.join(',') : '') + (shownTracks().length ? '&exclude=' + shownTracks().join(',') : '');
     var res = await fetch(url);
     var body = null;
     try { body = await res.json(); } catch (e) { /* не JSON — серверних функцій немає */ }
@@ -112,7 +124,7 @@
     var q = encodeURIComponent(t.title + ' ' + t.artist), why = [chip(t.genreName, true)];
     if (t.bpm && t.tempoMatch !== null && t.tempoMatch >= .7) why.push(chip('≈' + t.bpm + ' BPM — твій темп'));
     else if (t.bpm) why.push(chip('≈' + t.bpm + ' BPM'));
-    if (t.chartPosition <= 10) why.push(chip('топ-10 чарту'));
+    if (t.chartPosition && t.chartPosition <= 10) why.push(chip('топ-10 чарту'));
     var img = t.cover
       ? '<img src="' + esc(t.cover) + '" alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-lg object-cover">'
       : '<span class="h-14 w-14 rounded-lg bg-slate-200 dark:bg-slate-800"></span>';
@@ -174,14 +186,15 @@
 
     var box = stage.querySelector('[data-results]'), lines = [];
     try {
-      var d = await fetchQuiz(genres, t.tempo);
+      var d = await fetchQuiz(genres, t.tempo, Object.keys(profile.langs));
       var html = '<ol class="flex flex-col gap-2.5">' +
         d.tracks.map(function (tr, i) { return deezerRow(tr, i, d.targetBpm); }).join('') + '</ol>' +
         '<p class="text-xs text-slate-500 dark:text-slate-400">Дані та обкладинки: <a class="link" href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a>.</p>';
       lines = d.tracks.map(function (tr) { return tr.title + ' — ' + tr.artist; });
-      // Мову Deezer не повідомляє — якщо її вибрано, додаємо пісні з каталогу з потрібною мовою
+      rememberTracks(d.tracks.map(function (tr) { return tr.id; }));
+      // Українську сервер уже врахував. «Інші мови» і «без слів» у Deezer не визначити — додаємо пісні з каталогу
       var langs = Object.keys(profile.langs);
-      if (profile.hasLang && langs.some(function (l) { return l !== 'en'; })) {
+      if (profile.hasLang && langs.some(function (l) { return l === 'other' || l === 'inst'; })) {
         var extra = Recommend.recommend(DATA.songs, profile, 3, 2);
         html += '<h3 class="mt-2 font-display text-xl font-extrabold">Також із нашого каталогу, з урахуванням мови</h3><ol class="flex flex-col gap-2.5">' + localRows(extra, profile) + '</ol>';
         lines = lines.concat(extra.map(function (r) { return r.song.title + ' — ' + r.song.artist; }));

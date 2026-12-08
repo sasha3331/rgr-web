@@ -11,8 +11,8 @@ module.exports = async function (req, res) {
     return res.status(405).json({ error: 'Дозволено лише GET' });
   }
   const q = req.query || {};
-  const result = await handleQuiz({ genres: q.genres, tempo: q.tempo });
-  // Чарти оновлюються щодня — кешуємо на CDN на 6 годин
-  res.setHeader('Cache-Control', result.status === 200 ? 'public, s-maxage=21600, stale-while-revalidate=3600' : 'no-store');
+  const result = await handleQuiz({ genres: q.genres, tempo: q.tempo, exclude: q.exclude, seed: q.seed, langs: q.langs });
+  // Кожне проходження має давати іншу добірку, тож відповідь не кешуємо (чарти кешуються всередині функції)
+  res.setHeader('Cache-Control', 'no-store');
   res.status(result.status).json(result.body);
 };

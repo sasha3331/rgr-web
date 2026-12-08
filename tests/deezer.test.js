@@ -118,7 +118,7 @@ function chartFetch(opts) {
 }
 
 test('parseQuizParams перевіряє жанри й темп', () => {
-  assert.deepEqual(D.parseQuizParams({ genres: 'pop, rock', tempo: '0.5' }), { genres: ['pop', 'rock'], tempo: 0.5 });
+  assert.deepEqual(D.parseQuizParams({ genres: 'pop, rock', tempo: '0.5' }), { genres: ['pop', 'rock'], tempo: 0.5, exclude: [], seed: null, langs: [] });
   assert.throws(() => D.parseQuizParams({ genres: '' }), /жодного/);
   assert.throws(() => D.parseQuizParams({ genres: 'pop,rock,jazz,folk' }), /не більше 3/);
   assert.throws(() => D.parseQuizParams({ genres: 'polka' }), /Невідомий/);
@@ -181,4 +181,60 @@ test('searchTracks: різні пісні без дублів, виконаве�
   assert.equal(byId.seed.title, 'Shum');
   assert.ok(byId.tracks.length > 0);
   assert.equal((await D.handle({ id: '1; drop' }, fakeFetch(routes))).status, 400);
+});
+
+test('добірка тесту: exclude відкидає бачені треки, різні seed — різні добірки, однаковий seed — однакова', async () => {
+  const big = () => chartFetch({ bpm: id => 100 + (id % 50) });
+  // у чартах по 10 треків на жанр — розширимо до 30, щоб було з чого вибирати
+  const fetch30 = async (url) => {
+    const path = url.replace(/^https:\/\/api\.deezer\.com/, '');
+    const m = path.match(/^\/chart\/(\d+)\/tracks/);
+    if (m) { const g = +m[1]; return { ok: true, json: async () => ({ data: Array.from({ length: 30 }, (_, i) => track(g * 100 + i, 'T' + i, g * 1000 + i, 'A' + g + '-' + i)) }) }; }
+    return big()(url);
+  };
+  D.clearCache();
+  const a = await D.recommendForQuiz({ genres: 'pop,rock', tempo: '0.5', seed: '1' }, fetch30);
+  D.clearCache();
+  const a2 = await D.recommendForQuiz({ genres: 'pop,rock', tempo: '0.5', seed: '1' }, fetch30);
+  assert.deepEqual(a.tracks.map(t => t.id), a2.tracks.map(t => t.id), 'той самий seed — та сама добірка');
+  D.clearCache();
+  const b = await D.recommendForQuiz({ genres: 'pop,rock', tempo: '0.5', seed: '2' }, fetch30);
+  assert.notDeepEqual(a.tracks.map(t => t.id), b.tracks.map(t => t.id), 'інший seed — інша добірка');
+  D.clearCache();
+  const ex = a.tracks.map(t => t.id).join(',');
+  const c = await D.recommendForQuiz({ genres: 'pop,rock', tempo: '0.5', seed: '1', exclude: ex }, fetch30);
+  assert.ok(c.tracks.every(t => !a.tracks.some(x => x.id === t.id)), 'жодного вже баченого треку');
+  assert.throws(() => D.parseQuizParams({ genres: 'pop', exclude: '1,abc' }), /exclude/);
+  assert.throws(() => D.parseQuizParams({ genres: 'pop', seed: '-5' }), /seed/);
+});
+
+test('мова: лише українська — уся добірка з українських виконавців; українська + англійська — навпіл', async () => {
+  // Підставний Deezer: пошук виконавця за назвою, схожі виконавці, топ-треки, чарти
+  const uaFetch = async (url) => {
+    const path = decodeURIComponent(url.replace(/^https:\/\/api\.deezer\.com/, ''));
+    let body = { error: { message: 'no route' } };
+    let m;
+    if ((m = path.match(/^\/search\/artist\?limit=3&q=(.+)$/))) {
+      const name = m[1]; const id = 5000 + [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 900;
+      body = { data: [{ id, name }] };
+    } else if ((m = path.match(/^\/artist\/(\d+)\/related/))) body = { data: [{ id: 9001, name: 'UA Related' }] };
+    else if ((m = path.match(/^\/artist\/(\d+)\/top/))) {
+      const a = +m[1]; body = { data: Array.from({ length: 6 }, (_, i) => track(a * 10 + i, 'UA ' + a + '-' + i, a, 'Artist ' + a)) };
+    } else if (path === '/genre') body = { data: [{ id: 132, name: 'Pop' }] };
+    else if ((m = path.match(/^\/chart\/(\d+)\/tracks/))) body = { data: Array.from({ length: 20 }, (_, i) => track(132000 + i, 'EN ' + i, 1320 + i, 'EN artist ' + i)) };
+    else if ((m = path.match(/^\/track\/(\d+)/))) body = { id: +m[1], bpm: 120 };
+    return { ok: true, json: async () => body };
+  };
+  D.clearCache();
+  const onlyUa = await D.recommendForQuiz({ genres: 'pop', tempo: '0.5', langs: 'ua', seed: '3' }, uaFetch);
+  assert.equal(onlyUa.tracks.length, 8);
+  assert.ok(onlyUa.tracks.every(t => t.genre === 'ua'), 'усі треки — українські');
+  D.clearCache();
+  const mixed = await D.recommendForQuiz({ genres: 'pop', tempo: '0.5', langs: 'ua,en', seed: '3' }, uaFetch);
+  assert.equal(mixed.tracks.filter(t => t.genre === 'ua').length, 4);
+  assert.equal(mixed.tracks.filter(t => t.genre === 'pop').length, 4);
+  D.clearCache();
+  const en = await D.recommendForQuiz({ genres: 'pop', tempo: '0.5', langs: 'en', seed: '3' }, uaFetch);
+  assert.ok(en.tracks.every(t => t.genre === 'pop'));
+  assert.throws(() => D.parseQuizParams({ genres: 'pop', langs: 'ua,klingon' }), /мов/);
 });

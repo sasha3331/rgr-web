@@ -26,7 +26,7 @@ const server = http.createServer(async (req, res) => {
     '/api/similar': () => handle({ q: qs.get('q') || '', artist: qs.get('artist') || '', id: qs.get('id') || '' }),
     '/api/search': () => handleSearch({ q: qs.get('q') || '', artist: qs.get('artist') || '' }),
     '/api/cover': () => handleCover(qs.get('q') || ''),
-    '/api/quiz': () => handleQuiz({ genres: qs.get('genres'), tempo: qs.get('tempo') })
+    '/api/quiz': () => handleQuiz({ genres: qs.get('genres'), tempo: qs.get('tempo'), exclude: qs.get('exclude'), seed: qs.get('seed'), langs: qs.get('langs') })
   };
   if (API[url.pathname]) {
     if (req.method !== 'GET') { res.writeHead(405, { Allow: 'GET' }); return res.end(); }
