@@ -145,9 +145,9 @@
   }
 
   /* ---------- Схожі для конкретної пісні ---------- */
+  /* Поля форми тут не змінюються: що ввела людина, те й лишається (порожній «Виконавець» — теж) */
   async function loadSimilar(t) {
-    input.value = t.title; artistInput.value = t.artist;
-    updateUrl(t.title, t.artist);
+    updateUrl(input.value.trim() || t.title, artistInput.value.trim(), t.id);
     loading('Шукаю пісні, схожі на «' + t.title + '»…');
     out.innerHTML = '';
     var signal = newRequest(), ok = false;
@@ -167,7 +167,7 @@
     if (!q) { setError('Введи назву пісні.'); deezerOut.innerHTML = ''; out.innerHTML = ''; input.focus(); return; }
     if (q.length > 100 || a.length > 100) { setError('Назва або виконавець задовгі: не більше 100 символів.'); return; }
     setError('');
-    updateUrl(q, a);
+    updateUrl(q, artistInput.value.trim());
     loading('Шукаю «' + q + '»' + (a ? ' — ' + a : '') + ' у Deezer…');
     out.innerHTML = '';
     var signal = newRequest(), found;
@@ -184,8 +184,10 @@
     else renderChoice(choice.options, choice.reason, q, a);
   }
 
-  function updateUrl(title, artist) {
-    try { history.replaceState(null, '', '?song=' + encodeURIComponent(title) + (artist ? '&artist=' + encodeURIComponent(artist) : '')); }
+  /* В адресі: назва, виконавець (лише якщо його ввели) і id вибраної пісні, щоб після оновлення сторінки
+     показати ту саму пісню без повторного уточнення */
+  function updateUrl(title, artist, id) {
+    try { history.replaceState(null, '', '?song=' + encodeURIComponent(title) + (artist ? '&artist=' + encodeURIComponent(artist) : '') + (id ? '&id=' + encodeURIComponent(id) : '')); }
     catch (e) { /* file:// у деяких браузерах */ }
   }
 
@@ -199,8 +201,11 @@
       if (!b) return;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       var id = b.getAttribute('data-track-id');
+      // Нова пісня: у полі назви — її назва, поле виконавця очищуємо (його ніхто не вводив).
+      // Виконавця все одно передаємо в пошук, щоб не перепитувати, яку саме пісню мали на увазі.
+      input.value = b.getAttribute('data-sim'); artistInput.value = '';
       if (id) loadSimilar({ id: id, title: b.getAttribute('data-sim'), artist: b.getAttribute('data-artist') || '' });
-      else { input.value = b.getAttribute('data-sim'); artistInput.value = b.getAttribute('data-artist') || ''; run(input.value, artistInput.value); }
+      else run(input.value, b.getAttribute('data-artist') || '');
     });
     try {
       DATA = await App.loadData();
@@ -218,7 +223,9 @@
     var params = new URLSearchParams(location.search);
     input.value = params.get('song') || 'Blinding Lights';
     artistInput.value = params.get('artist') || '';
-    run(input.value, artistInput.value);
+    var startId = params.get('id');
+    if (startId && /^\d{1,15}$/.test(startId)) loadSimilar({ id: startId, title: input.value, artist: artistInput.value });
+    else run(input.value, artistInput.value);
   }
   init();
 })();
